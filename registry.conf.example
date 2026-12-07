@@ -1,0 +1,9 @@
+# mlx 服务注册表 —— 格式: 名字|端口|模型路径|额外参数|后端(可空,默认 mlxlm; llamacpp=llama-server)
+# 新模型: 把模型目录放进 ~/.mlxenv/models/ 即自动出现在 list(默认端口 8080),
+# 或在此加一行自定义端口/参数/后端。端口别撞: 11434(Ollama) 8188(ComfyUI) 1234(LM Studio)
+#
+# Qwen4-35B-A3B GGUF（install.sh 会自动生成这一行，路径按实际 $HOME）:
+#qwen4|8080|/HOME/models/qwen4-35b-a3b-gguf/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|-c 524288 -ctk q8_0 -ctv q8_0 -fa on --jinja --reasoning-effort xhigh --chat-template-file /HOME/.mlxenv/patches/qwen4_chat_template.jinja --alias qwen4-local|llamacpp
+#
+# MLX 版回退（需要带 qwen4_exp 的 mlx-lm main + unsloth patch，见 README「为什么是 GGUF」）:
+#qwen4mlx|8080|/HOME/.mlxenv/models/qwen4-35b-a3b-4bit|--kv-bits 8|
